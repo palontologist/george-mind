@@ -67,13 +67,13 @@ export default function EditorialView({ onBack }: { onBack: () => void }) {
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-8">
         <button
           onClick={onBack}
-          className="mb-12 rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+          className="mb-12 rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 transition-colors hover:border-[#d4522f]/50 hover:text-[#e4633f]"
         >
           ← back inside
         </button>
 
         <header className="border-b border-white/10 pb-10">
-          <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-cyan-400/70">
+          <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#e4633f]/80">
             {data.tagline}
           </p>
           <h1 className="mt-4 text-4xl font-light tracking-tight sm:text-5xl">{data.subject}</h1>
@@ -148,7 +148,7 @@ export default function EditorialView({ onBack }: { onBack: () => void }) {
                           href={node.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="shrink-0 text-zinc-600 transition-colors hover:text-cyan-300"
+                          className="shrink-0 text-zinc-600 transition-colors hover:text-[#e4633f]"
                         >
                           <ArrowUpRight className="h-4 w-4" />
                         </a>

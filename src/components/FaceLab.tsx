@@ -173,7 +173,7 @@ export default function FaceLab() {
           <h1 className="text-lg font-light">Face Lab</h1>
           <p className="mt-1 text-xs leading-relaxed text-zinc-500">
             Tune the expression engine against your head model. Drop the file at{" "}
-            <code className="text-cyan-400/80">{HEAD_MODEL_URL}</code>.
+            <code className="text-[#e4633f]/80">{HEAD_MODEL_URL}</code>.
           </p>
         </header>
 
@@ -189,7 +189,7 @@ export default function FaceLab() {
                 setPreset(null);
                 setAuto(false);
               }}
-              className="font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-600 transition-colors hover:text-cyan-400"
+              className="font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-600 transition-colors hover:text-[#e4633f]"
             >
               manual
             </button>
@@ -204,7 +204,7 @@ export default function FaceLab() {
                 }}
                 className={`rounded-md border px-2 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                   preset === key && auto
-                    ? "border-cyan-400/60 bg-cyan-400/15 text-cyan-200"
+                    ? "border-[#d4522f]/60 bg-[#d4522f]/15 text-[#f0b8a6]"
                     : "border-white/10 text-zinc-500 hover:border-white/25 hover:text-zinc-200"
                 }`}
               >
@@ -233,7 +233,7 @@ export default function FaceLab() {
                 step={0.01}
                 value={preset && auto ? EXPRESSIONS[preset][key] : values[key]}
                 onChange={(e) => set(key, parseFloat(e.target.value))}
-                className="mt-1 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-cyan-400"
+                className="mt-1 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-[#d4522f]"
               />
               <span className="font-mono text-[8px] text-zinc-700">
                 {MORPH_LOOKUP[key]?.[0] ?? "node transform"}

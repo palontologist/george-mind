@@ -22,12 +22,17 @@ import type { WorldRefs } from "../lib/world";
 /* ------------------------------------------------------------------ */
 
 /**
- * Drop your head model at /public/models/meshy-model.glb and it is picked
- * up automatically. Until (and unless) that file is actually reachable,
- * a fully expressive procedural head renders instead — so a missing asset
- * degrades the look, never the experience.
+ * The expressive head: 52 ARKit morph targets, eye-look groups and a ~330KB
+ * payload. Everything in the expression engine binds to this rig.
+ *
+ * meshy-model.glb is a higher-fidelity sculpt, but it carries no morph
+ * targets and weighs ~120MB, so it cannot emote and is slow to load. It is
+ * kept as a static hero option under HERO_STATIC_MODEL_URL.
  */
-export const HEAD_MODEL_URL = "/models/meshy-model.glb";
+export const HEAD_MODEL_URL = "/models/facecap.glb";
+
+/** High-fidelity, non-emotive head. Swap in only where a still portrait is wanted. */
+export const HERO_STATIC_MODEL_URL = "/models/meshy-model.glb";
 
 /** Substrings that identify the head node inside a full-body rig. */
 const HEAD_HINTS = ["head", "face", "skull", "biped_head", "mdl_head"];

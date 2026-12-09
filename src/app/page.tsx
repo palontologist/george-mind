@@ -137,27 +137,33 @@ export default function Home() {
         />
 
         <footer className="pointer-events-none relative z-20 px-6 pb-7 pt-2 sm:px-10 lg:px-12 lg:pb-10">
-          <div className="flex items-end justify-between gap-6">
-            <div className="min-w-0">
-              <p className="label text-accent">
+          {/* The triad is the thesis: what it feels like, what it thinks,
+              what it is. Same three layers on every route. */}
+          <div className="flex flex-col gap-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] sm:items-end sm:gap-8">
+            <div className="order-2 min-w-0 sm:order-1">
+              <p className="label text-accent">Feeling</p>
+              <p className="mt-2.5 text-sm leading-snug text-ink-2">
                 {active ? active.mood.expressionLabel : "—"}
               </p>
-              <p className="mt-3 max-w-[34rem] text-[clamp(1rem,1.8vw,1.35rem)] leading-[1.45] text-ink-2">
-                <span className="text-[#f3f1eee6]">
-                  {active
-                    ? `“${active.mood.thought}”`
-                    : "Pick something. I'll tell you how it went."}
-                </span>
+              {active ? (
+                <p className="label-quiet mt-1.5 text-ink-muted">{active.mood.aura}</p>
+              ) : null}
+            </div>
+            <div className="order-1 min-w-0 sm:order-2">
+              <p className="label text-accent">Thinking</p>
+              <p className="mt-2.5 max-w-[34rem] text-[clamp(1rem,1.8vw,1.35rem)] leading-[1.45] text-[#f3f1eee6]">
+                {active
+                  ? `“${active.mood.thought}”`
+                  : "Pick something. I'll tell you how it went."}
               </p>
             </div>
-            {active ? (
-              <div className="hidden shrink-0 pb-1 sm:block">
-                <p className="label-quiet text-right">Current focus</p>
-                <p className="mt-2 max-w-[16rem] text-right text-sm text-ink-3">
-                  {active.title}
-                </p>
-              </div>
-            ) : null}
+            <div className="order-3 min-w-0">
+              <p className="label text-accent">Working on</p>
+              <p className="mt-2.5 truncate text-sm text-ink-2">{active?.title ?? "—"}</p>
+              {active?.metrics ? (
+                <p className="label-quiet mt-1.5 text-ink-muted">{active.metrics}</p>
+              ) : null}
+            </div>
           </div>
         </footer>
       </section>

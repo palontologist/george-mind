@@ -46,7 +46,7 @@ export function EntryGate({
         }}
       />
       <div className="relative z-10 max-w-2xl text-center">
-        <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.5em] text-cyan-400/70">
+        <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.5em] text-[#e4633f]/80">
           Nairobi · San Francisco · New York
         </p>
 
@@ -59,19 +59,19 @@ export function EntryGate({
           one carrying what the work actually felt like.
         </p>
 
-        <div className="mx-auto mt-10 h-px w-56 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
+        <div className="mx-auto mt-10 h-px w-56 bg-gradient-to-r from-transparent via-[#d4522f]/60 to-transparent" />
 
         <div className="mt-10 flex flex-col items-center gap-4">
           <button
             onClick={onEnter}
             disabled={loading}
-            className="group relative overflow-hidden rounded-full border border-cyan-400/40 bg-cyan-400/10 px-10 py-3.5 font-mono text-xs uppercase tracking-[0.28em] text-cyan-200 transition-all hover:border-cyan-300 hover:bg-cyan-400/20 hover:text-white disabled:opacity-40"
+            className="group relative overflow-hidden rounded-full border border-[#d4522f]/45 bg-[#d4522f]/10 px-10 py-3.5 font-mono text-xs uppercase tracking-[0.28em] text-[#f0b8a6] transition-all hover:border-[#e4633f] hover:bg-[#d4522f]/20 hover:text-white disabled:opacity-40"
           >
             {loading ? (
               <span className="flex items-center gap-3">
-                <span className="h-1 w-32 overflow-hidden rounded-full bg-cyan-400/20">
+                <span className="h-1 w-32 overflow-hidden rounded-full bg-[#d4522f]/20">
                   <span
-                    className="block h-full rounded-full bg-cyan-300 transition-[width] duration-300"
+                    className="block h-full rounded-full bg-[#e4633f] transition-[width] duration-300"
                     style={{ width: `${Math.round(progress * 100)}%` }}
                   />
                 </span>
@@ -106,7 +106,7 @@ export function PauseGate({ onResume, onEditorial }: { onResume: () => void; onE
   return (
     <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-[#04070d]/80 backdrop-blur-xl">
       <div className="text-center">
-        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-cyan-400/60">
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#e4633f]/80">
           Link suspended
         </p>
         <h2 className="mt-4 text-3xl font-light text-white">Take a breath.</h2>
@@ -116,7 +116,7 @@ export function PauseGate({ onResume, onEditorial }: { onResume: () => void; onE
         <div className="mt-8 flex flex-col items-center gap-3">
           <button
             onClick={onResume}
-            className="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-8 py-3 font-mono text-xs uppercase tracking-[0.25em] text-cyan-200 transition-colors hover:bg-cyan-400/20 hover:text-white"
+            className="rounded-full border border-[#d4522f]/45 bg-[#d4522f]/10 px-8 py-3 font-mono text-xs uppercase tracking-[0.25em] text-[#f0b8a6] transition-colors hover:bg-[#d4522f]/20 hover:text-white"
           >
             Resume
           </button>
@@ -142,7 +142,7 @@ export function LookHint({ onDismiss }: { onDismiss: () => void }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-24 z-20 flex justify-center px-6">
       <div className="pointer-events-auto flex items-center gap-3 rounded-full border border-white/10 bg-black/60 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 backdrop-blur-xl">
-        <Move3d className="h-3.5 w-3.5 text-cyan-400/70" />
+        <Move3d className="h-3.5 w-3.5 text-[#e4633f]/80" />
         <span className="hidden sm:inline">Drag to look</span>
         <span className="sm:hidden">Drag right side to look · left side to move</span>
         <button
@@ -266,7 +266,7 @@ function ProjectCard({ node, color }: { node: ProjectNode; color: string }) {
             href={node.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 text-zinc-600 transition-colors hover:text-cyan-300"
+            className="shrink-0 text-zinc-600 transition-colors hover:text-[#e4633f]"
             aria-label={`Open ${node.title}`}
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -417,7 +417,7 @@ export default function MindHUD({
   const [nodeMood, setNodeMood] = useState<ProjectNode | null>(null);
 
   const focus = activeLobe ?? hoveredLobe;
-  const color = focus?.color ?? "#38bdf8";
+  const color = focus?.color ?? "#d4522f";
   const mood = nodeMood?.mood ?? focus?.mood ?? null;
   const lines = nodeMood?.mood?.thoughts ?? focus?.mood?.thoughts ?? [];
 

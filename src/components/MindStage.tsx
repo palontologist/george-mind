@@ -5,8 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 import MindFace, { useHeadModel, HEAD_MODEL_URL } from "./MindFace";
-import { EXPRESSIONS } from "../lib/expressions";
-import { createMindState, type MindState } from "../lib/useMindDriver";
+import { createMindState, useMindDriver, type MindState } from "../lib/useMindDriver";
 import { createWorldRefs, type WorldRefs } from "../lib/world";
 import type { ExpressionKey } from "../lib/expressions";
 
@@ -107,11 +106,11 @@ function Contents({
   const face = useRef<THREE.Group>(null);
   const box = useMemo(() => new THREE.Box3(), []);
 
-  // Keep the portrait static: pin to the neutral expression with no idle motion.
-  useEffect(() => {
-    mind.current.expression = { ...EXPRESSIONS.neutral };
-    mind.current.settle = 1;
-  }, [mind]);
+  // The portrait is still a portrait: the head holds its frame, but the
+  // expression is live. This is the whole premise of the page — the face
+  // shows what the selected thing felt like. (It used to be pinned to
+  // neutral here, which made every mood render identically.)
+  useMindDriver(mind, emotionRef);
 
   // The head's own height at unit scale. Measured once per model/resize,
   // because it is a property of the .glb, not of the frame.

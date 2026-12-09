@@ -28,8 +28,13 @@ const config: Config = {
         glass: "var(--radius-glass)",
       },
       transitionTimingFunction: {
-        brand: "cubic-bezier(0.2, 0.7, 0.2, 1)",
-        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+        brand: "var(--ease-brand)",
+        "out-expo": "var(--ease-out-expo)",
+      },
+      transitionDuration: {
+        fast: "var(--duration-fast)",
+        normal: "var(--duration-normal)",
+        slow: "var(--duration-slow)",
       },
       backgroundImage: {
         "stage-radial":

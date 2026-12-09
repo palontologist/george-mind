@@ -39,8 +39,14 @@
 
   --radius-glass: 20px;
   --radius-sm: 8px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Motion tokens — the single source of truth. Tailwind reads these, so a
+     component never hardcodes its own curve or duration. */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 700ms;
 
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 }
