@@ -94,32 +94,26 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40 bg-gradient-to-b from-[#111318b3] to-transparent"
         />
 
-        <header className="pointer-events-none relative z-20 flex items-start justify-between gap-6 px-6 pt-6 sm:px-10 lg:px-12 lg:pt-8">
-          <div className="min-w-0">
-            <p className="label mb-3 text-accent">Mind Atlas</p>
-            <h1 className="display-title max-w-[12ch] text-[clamp(2rem,5vw,4.5rem)] text-ink">
-              {MIND_DATA.subject}
-            </h1>
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.24em] text-ink-3">
-              {MIND_DATA.coordinates.map((c, i) => (
-                <span key={c} className="flex items-center gap-3">
-                  {i > 0 ? <span aria-hidden className="h-px w-3 bg-line-strong" /> : null}
-                  <span>{c}</span>
-                </span>
-              ))}
-            </p>
+        <header className="pointer-events-none relative z-20 flex justify-end px-6 pt-6 sm:px-10 lg:px-12 lg:pt-8">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+            <Link
+              href="/coach"
+              className="label inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2.5 text-ink-2 backdrop-blur-sm transition-all duration-300 ease-out-expo hover:border-line-strong hover:bg-white/[0.06] hover:text-ink"
+            >
+              <span>Coach</span>
+            </Link>
+            <Link
+              href="/mind"
+              className="label inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2.5 text-ink-2 backdrop-blur-sm transition-all duration-300 ease-out-expo hover:border-line-strong hover:bg-white/[0.06] hover:text-ink"
+            >
+              <span>Enter the mind</span>
+              <span aria-hidden className="text-accent">→</span>
+            </Link>
           </div>
-          <Link
-            href="/mind"
-            className="label pointer-events-auto mt-1 inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2.5 text-ink-2 backdrop-blur-sm transition-all duration-300 ease-out-expo hover:border-line-strong hover:bg-white/[0.06] hover:text-ink"
-          >
-            <span>Enter the mind</span>
-            <span aria-hidden className="text-accent">→</span>
-          </Link>
         </header>
 
         {/* Floating notes */}
-        <div className="pointer-events-none relative z-20 mt-2 flex shrink-0 items-end justify-center px-6">
+        <div className="pointer-events-none relative z-20 mt-1 flex shrink-0 items-end justify-center px-6">
           <CommentStream
             notes={active?.mood.notes ?? []}
             resetKey={active?.id ?? "none"}
@@ -133,25 +127,25 @@ export default function Home() {
         {/* Bottom fade into footer */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-44 bg-gradient-to-t from-ground via-[#11131899] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-ground via-[#11131899] to-transparent"
         />
 
-        <footer className="pointer-events-none relative z-20 px-6 pb-7 pt-2 sm:px-10 lg:px-12 lg:pb-10">
+        <footer className="pointer-events-none relative z-20 px-6 pb-4 pt-1 sm:px-10 lg:px-12 lg:pb-6">
           {/* The triad is the thesis: what it feels like, what it thinks,
               what it is. Same three layers on every route. */}
-          <div className="flex flex-col gap-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] sm:items-end sm:gap-8">
+          <div className="flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] sm:items-end sm:gap-6">
             <div className="order-2 min-w-0 sm:order-1">
               <p className="label text-accent">Feeling</p>
-              <p className="mt-2.5 text-sm leading-snug text-ink-2">
+              <p className="mt-1.5 text-sm leading-snug text-ink-2">
                 {active ? active.mood.expressionLabel : "—"}
               </p>
               {active ? (
-                <p className="label-quiet mt-1.5 text-ink-muted">{active.mood.aura}</p>
+                <p className="label-quiet mt-1 text-ink-muted">{active.mood.aura}</p>
               ) : null}
             </div>
             <div className="order-1 min-w-0 sm:order-2">
               <p className="label text-accent">Thinking</p>
-              <p className="mt-2.5 max-w-[34rem] text-[clamp(1rem,1.8vw,1.35rem)] leading-[1.45] text-[#f3f1eee6]">
+              <p className="mt-1.5 line-clamp-2 max-w-[34rem] text-sm leading-snug text-[#f3f1eee6]">
                 {active
                   ? `“${active.mood.thought}”`
                   : "Pick something. I'll tell you how it went."}
@@ -159,9 +153,9 @@ export default function Home() {
             </div>
             <div className="order-3 min-w-0">
               <p className="label text-accent">Working on</p>
-              <p className="mt-2.5 truncate text-sm text-ink-2">{active?.title ?? "—"}</p>
+              <p className="mt-1.5 truncate text-sm text-ink-2">{active?.title ?? "—"}</p>
               {active?.metrics ? (
-                <p className="label-quiet mt-1.5 text-ink-muted">{active.metrics}</p>
+                <p className="label-quiet mt-1 truncate text-ink-muted">{active.metrics}</p>
               ) : null}
             </div>
           </div>

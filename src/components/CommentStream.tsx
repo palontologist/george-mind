@@ -12,7 +12,7 @@ import { AnimatePresence, motion } from "framer-motion";
  * the head is never quite still and never repeats itself in one sitting.
  */
 
-const VISIBLE = 3;
+const VISIBLE = 1;
 const DWELL = 4600;
 
 interface CommentStreamProps {
