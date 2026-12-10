@@ -9,7 +9,7 @@ import { MIND_DATA } from "../lib/items";
  * than printing a dead address at the visitor.
  */
 
-export default function Contact() {
+export default function Contact({ variant = "panel" }: { variant?: "panel" | "inline" }) {
   const { contact } = MIND_DATA;
   const links = [
     contact.email ? { label: "Email", href: `mailto:${contact.email}` } : null,
@@ -22,6 +22,25 @@ export default function Contact() {
   ].filter(Boolean) as { label: string; href: string; note?: string }[];
 
   if (!links.length) return null;
+
+  if (variant === "inline") {
+    return (
+      <ul className="pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+        {links.map((l) => (
+          <li key={l.label}>
+            <a
+              href={l.href}
+              target={l.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel="noreferrer noopener"
+              className="label-quiet transition-colors duration-300 hover:text-ink"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
 
   return (
     <section className="shrink-0 border-t border-line px-6 py-6">

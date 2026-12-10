@@ -1,7 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import type { MindItem } from "../lib/items";
+
+const ProjectRoom = dynamic(() => import("./ProjectRoom"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[180px] w-full animate-pulse rounded-2xl border border-line bg-white/[0.02] sm:h-[210px]" />
+  ),
+});
 
 /**
  * The full context for one entry.
@@ -39,7 +47,7 @@ export default function ItemDetail({
     <aside
       role="dialog"
       aria-label={item.title}
-      className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto bg-[#181b2199]"
+      className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto bg-[#1a171499]"
     >
       <header className="shrink-0 border-b border-line px-6 py-6 sm:px-7">
         <button
@@ -47,7 +55,7 @@ export default function ItemDetail({
           onClick={onClose}
           className="label-quiet inline-flex items-center gap-2 transition-colors duration-200 hover:text-ink"
         >
-          <span aria-hidden>←</span> All entries
+          <span aria-hidden>←</span> Close
         </button>
         <div className="mt-7 flex items-center gap-3">
           <span className="label text-accent">{item.kindLabel}</span>
@@ -63,8 +71,10 @@ export default function ItemDetail({
       </header>
 
       <div className="flex-1 px-6 py-7 sm:px-7">
+        <ProjectRoom item={item} />
+
         {item.metrics ? (
-          <p className="label-quiet leading-relaxed text-ink-3">{item.metrics}</p>
+          <p className="label-quiet mt-6 leading-relaxed text-ink-3">{item.metrics}</p>
         ) : null}
 
         <p className="mt-5 max-w-[42rem] text-[15px] leading-[1.75] text-ink-2">{item.content}</p>

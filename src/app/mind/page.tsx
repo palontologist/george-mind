@@ -92,7 +92,7 @@ export default function MindPage() {
           }}
         />
         <div aria-hidden className="stage-vignette pointer-events-none absolute inset-0 z-[1]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40 bg-gradient-to-b from-[#111318b3] to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40 bg-gradient-to-b from-[#100e0cb3] to-transparent" />
 
         <header className="pointer-events-none relative z-20 flex items-start justify-between gap-6 px-6 pt-6 sm:px-10 lg:px-12 lg:pt-8">
           <div className="min-w-0">
@@ -126,7 +126,7 @@ export default function MindPage() {
           />
         </div>
 
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-44 bg-gradient-to-t from-ground via-[#11131899] to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-44 bg-gradient-to-t from-ground via-[#100e0c99] to-transparent" />
 
         <footer className="pointer-events-none relative z-20 px-6 pb-7 pt-2 sm:px-10 lg:px-12 lg:pb-10">
           {/* Same triad as the portrait: feeling, thinking, working on. */}
@@ -161,7 +161,7 @@ export default function MindPage() {
 
       {/* ---------------- Index ---------------- */}
       <aside
-        className={`relative flex min-h-0 w-full shrink-0 flex-col border-t border-line bg-[#181b21d1] backdrop-blur-xl lg:h-full lg:border-l lg:border-t-0 ${
+        className={`relative flex min-h-0 w-full shrink-0 flex-col border-t border-line bg-[#1a1714d1] backdrop-blur-xl lg:h-full lg:border-l lg:border-t-0 ${
           open && selected ? "lg:w-[32rem] xl:w-[36rem]" : "lg:w-[26rem] xl:w-[30rem]"
         }`}
       >

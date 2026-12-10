@@ -4,44 +4,25 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
+import CloudField from "./CloudField";
 import MindFace, { useHeadModel, HEAD_MODEL_URL } from "./MindFace";
 import { createMindState, useMindDriver, type MindState } from "../lib/useMindDriver";
 import { createWorldRefs, type WorldRefs } from "../lib/world";
+import { FRAME_H, FRAME_W, FACE_X, FACE_Y } from "../lib/framing";
 import type { ExpressionKey } from "../lib/expressions";
+import type { MindItem } from "../lib/items";
 
 /**
- * The portrait: your face, and nothing else competing with it.
+ * The portrait: your face at the centre of the stage.
  *
- * No world, no walking, no blob overhead. The head is centred, held vertical,
- * and big enough that an eyebrow is legible — which is the entire point, so
- * everything else got out of the way.
+ * No world, no walking. The head is centred, held vertical, and big enough
+ * that an eyebrow is legible. The thought clouds live around it, never on it.
  *
- * Framing is expressed as fractions of the viewport height so it holds from a
- * phone to an ultrawide without a separate layout.
+ * Framing (see lib/framing) is expressed as fractions of the viewport so it
+ * holds from a phone to an ultrawide: the head is measured from the .glb, not
+ * assumed, so the next model does not arrive as a thumbnail in an empty room.
  */
 
-/**
- * Framing.
- *
- * The head is measured, not assumed: whatever the .glb actually measures at
- * unit scale, the stage divides through it so the face fills the frame. A
- * fixed multiplier bakes in one model's proportions and leaves the next one
- * (and every phone) looking like a thumbnail hovering in an empty room.
- *
- * `FRAME_H` is the fraction of the frame height the head may occupy, and
- * `FRAME_W` the fraction of its width — whichever binds first wins, so an
- * ultrawide gets a monumental crop and a phone still gets a whole head.
- */
-const FRAME_H = 1.18;
-const FRAME_W = 1.05;
-/**
- * The head sits slightly above the centre of the frame. The model's bounds
- * carry a neck below the chin, so the geometric centre of the head is lower
- * than the centre of the face — aiming at the bounds puts the jaw off the
- * bottom edge.
- */
-const FACE_X = 0.16;
-const FACE_Y = 0.02;
 /**
  * How much of the expression's authored head pose to keep. The presets roll
  * and yaw up to ~20 degrees, which reads as character in a close-up and as
@@ -53,9 +34,29 @@ interface MindStageProps {
   emotion: ExpressionKey;
   /** Lifts the face a hair while you are choosing. */
   emphasis: number;
+  /** Everything on the current wire, rendered as floating clouds. */
+  items: MindItem[];
+  selectedId: string | null;
+  /** Hover wins over selection, so sweeping the field previews each mood. */
+  activeId: string | null;
+  /** True while the entry drawer is open: the camera glides toward the cloud. */
+  focused: boolean;
+  onSelect: (item: MindItem) => void;
+  onOpen: (item: MindItem) => void;
+  onHover: (id: string | null) => void;
 }
 
-export default function MindStage({ emotion, emphasis }: MindStageProps) {
+export default function MindStage({
+  emotion,
+  emphasis,
+  items,
+  selectedId,
+  activeId,
+  focused,
+  onSelect,
+  onOpen,
+  onHover,
+}: MindStageProps) {
   const mind = useRef<MindState>(createMindState());
   const refs = useRef<WorldRefs>(createWorldRefs());
 
@@ -78,6 +79,15 @@ export default function MindStage({ emotion, emphasis }: MindStageProps) {
       camera={{ position: [0, 0, 2.4], fov: 38, near: 0.1, far: 60 }}
       style={{ background: "transparent" }}
     >
+      <CloudField
+        items={items}
+        selectedId={selectedId}
+        activeId={activeId}
+        focused={focused}
+        onSelect={onSelect}
+        onOpen={onOpen}
+        onHover={onHover}
+      />
       <Contents
         mind={mind}
         refs={refs}
