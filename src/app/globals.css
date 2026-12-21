@@ -48,7 +48,17 @@
   --duration-normal: 300ms;
   --duration-slow: 700ms;
 
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  /* Type roles — the single source of truth for font families. next/font
+     exposes the loaded files as --font-geist-* / --font-cormorant /
+     --font-mansalva; these stacks keep the roles stable if a face fails. */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Upright", "Cormorant Garamond",
+    Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+  --font-hand: var(--font-mansalva), "Mansalva", "Segoe Script", "Bradley Hand",
+    cursive;
 }
 
 html {
@@ -152,6 +162,40 @@ body::before {
     letter-spacing: -0.035em;
     line-height: 0.95;
     text-wrap: balance;
+  }
+
+  /* Editorial display voice — Cormorant Upright. Reserved for the hero name
+     and section display lines; body copy stays Geist Sans. */
+  .display-serif {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 0.95;
+    text-wrap: balance;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Diegetic marker — Geist Mono with wide tracking and a quiet dotted rule.
+     For laptop readouts, metrics and section markers only; never body copy. */
+  .dot-matrix {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-tertiary);
+    padding-bottom: 5px;
+    background-image: radial-gradient(
+      circle at 2px 1px,
+      currentColor 0.8px,
+      transparent 1px
+    );
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: 5px 2px;
   }
 
   /* Ambient vignette for 3D stages */
