@@ -11,6 +11,7 @@ import CameraRig, { type DeskPhase } from "./desk/CameraRig";
 import DeskProps, { DeskLights } from "./desk/DeskProps";
 import ScreenBrowser from "./desk/ScreenBrowser";
 import FaceBust from "./desk/FaceBust";
+import AwardsShelf from "./desk/AwardsShelf";
 import { createMindState, useMindDriver, type MindState } from "../lib/useMindDriver";
 import { createWorldRefs, type WorldRefs } from "../lib/world";
 import type { MindItem } from "../lib/items";
@@ -177,6 +178,7 @@ function Contents(
           headChecked={headChecked}
           emphasis={emphasis}
         />
+        <AwardsShelf />
       </group>
       <DeskLights />
     </>
