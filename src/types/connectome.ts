@@ -34,9 +34,11 @@ export interface ProjectNode {
   subtitle: string;
   metrics?: string;
   repo?: string;
+  /** Optional proof document (e.g. award certificates PDF) shown in detail. */
+  document?: string;
   /** Optional proof/demo media shown in project detail. */
   media?: {
-    type: "video";
+    type: "video" | "image";
     src: string;
     label?: string;
   };

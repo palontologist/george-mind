@@ -20,11 +20,13 @@ export interface MindItem {
   subtitle: string;
   metrics?: string;
   repo?: string;
+  /** Optional proof document (e.g. award certificates PDF). */
+  document?: string;
   /** Luma page for an event. Events only — projects get a repo. */
   luma?: string;
   /** Optional proof/demo media shown in project detail. */
   media?: {
-    type: "video";
+    type: "video" | "image";
     src: string;
     label?: string;
   };
@@ -102,6 +104,7 @@ function toItem(
     subtitle: node.subtitle ?? "",
     metrics: node.metrics,
     repo: node.repo,
+    document: node.document,
     media: node.media,
     content: node.content,
     region: node.region ?? lobe.region ?? { label: lobe.tag, dir: [0, 1, 0] },
@@ -144,6 +147,8 @@ function events(): MindItem[] {
       subtitle: event.subtitle ?? "",
       metrics: event.metrics,
       repo: event.repo,
+      document: event.document,
+      media: event.media,
       luma: event.luma,
       content: event.content,
       region: event.region ?? { label: "Frontal association", dir: [0.45, 0.55, 0.72] },

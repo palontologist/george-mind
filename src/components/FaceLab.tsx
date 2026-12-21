@@ -18,6 +18,7 @@ import {
 } from "../lib/expressions";
 import { createWorldRefs } from "../lib/world";
 import { createMindState, type MindState } from "../lib/useMindDriver";
+import StageEnvironment from "./StageEnvironment";
 
 /** Every slider the lab exposes, with its range and label. */
 const CHANNELS: {
@@ -107,10 +108,15 @@ export default function FaceLab() {
         <Canvas
           shadows
           dpr={[1, 2]}
+          onCreated={(s) => {
+            s.gl.shadowMap.type = THREE.PCFShadowMap;
+          }}
           camera={{ position: [0, 0.05, 1.15], fov: 35 }}
           gl={{ antialias: true }}
         >
           <color attach="background" args={["#0a0a0c"]} />
+
+          <StageEnvironment intensity={0.55} />
 
           {/* Studio rig so skin and materials read properly. */}
           <ambientLight intensity={0.45} />

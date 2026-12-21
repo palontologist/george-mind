@@ -371,6 +371,37 @@
               -0.985
             ]
           }
+        },
+        {
+          "title": "Presentation Coach",
+          "subtitle": "Live voice coach for talks, pitches & salons",
+          "metrics": "Live voice agent • 2-hour prep routine • Event scripts",
+          "content": "A private voice-coaching app built for the way I actually present: a two-hour prep routine (breath, resonance, clarity, projection), opening and closing scripts for salons and pitches, and a live mic mode that listens in real time and talks back — pace, pauses, filler words. Built for the rooms I host: the salons, the CMX nights, the podcast. The nerves get rehearsed before the audience does.",
+          "mood": {
+            "emotion": "Quietly Prepared",
+            "expression": "focus",
+            "expressionLabel": "Focused, forward-leaning, eyes set",
+            "aura": "Amber • 128 BPM",
+            "thought": "Rehearse the breath before the room, and the room takes care of itself.",
+            "thoughts": [
+              "Speak on the exhale, not on empty lungs.",
+              "If nerves spike mid-talk: pause, breathe, continue — recovery is what people remember.",
+              "The first line should be one breath long."
+            ],
+            "notes": [
+              "breath before resonance",
+              "pause, breathe, continue",
+              "one-breath opening line"
+            ]
+          },
+          "region": {
+            "label": "Broca's area",
+            "dir": [
+              0.42,
+              0.18,
+              0.89
+            ]
+          }
         }
       ]
     },
@@ -545,8 +576,14 @@
         {
           "title": "Startup Grind & CMX Nairobi",
           "subtitle": "Chapter Leadership & Builder Programs",
-          "metrics": "1,000+ Builders \u2022 ClawCamp Hackathons",
-          "content": "Ecosystem leadership designing high-engagement technical bootcamps, pitch cohorts, and institutional partner bridges (Zoho, ETHGlobal).",
+          "metrics": "1,000+ Builders \u2022 CMX Connect Awards 2026: Most Active + Most Consistent \u2022 12 events in 2026",
+          "media": {
+            "type": "image",
+            "src": "/certificates/cmx-connect-awards-2026-nairobi.png",
+            "label": "Proof: CMX Connect Awards 2026 certificates \u2014 Most Active & Most Consistent Chapter"
+          },
+          "document": "/certificates/cmx-connect-awards-2026-nairobi.pdf",
+          "content": "Ecosystem leadership designing high-engagement technical bootcamps, pitch cohorts, and institutional partner bridges (Zoho, ETHGlobal). Recognised at the CMX Connect Awards 2026 as Most Active Chapter (12 events, joint-most in the network) and Most Consistent Chapter (events every quarter) \u2014 community as a framework for founders to test and improve tech products in Africa, opening market access and policy conversations through collaboration and partnerships.",
           "mood": {
             "emotion": "Fierce Investment",
             "expression": "focus",
@@ -561,7 +598,8 @@
             "notes": [
               "1,000 builders and still hungry",
               "no more 'wait your turn' rooms",
-              "Zoho + ETHGlobal showed up \u2014 that changed things"
+              "Zoho + ETHGlobal showed up \u2014 that changed things",
+              "cmx awards 2026: most active + most consistent"
             ]
           },
           "region": {
@@ -960,7 +998,13 @@
       "id": "cmx-nairobi",
       "title": "Startup Grind & CMX Nairobi",
       "subtitle": "Technical bootcamps \u00b7 pitch cohorts \u00b7 institutional bridges",
-      "metrics": "1,000+ builders \u00b7 ClawCamp hackathons \u00b7 Zoho, ETHGlobal",
+      "metrics": "1,000+ builders \u00b7 ClawCamp hackathons \u00b7 Zoho, ETHGlobal \u00b7 CMX Awards 2026: Most Active + Most Consistent",
+      "media": {
+        "type": "image",
+        "src": "/certificates/cmx-connect-awards-2026-nairobi.png",
+        "label": "Proof: CMX Connect Awards 2026 certificates \u2014 Most Active & Most Consistent Chapter"
+      },
+      "document": "/certificates/cmx-connect-awards-2026-nairobi.pdf",
       "region": {
         "label": "Broca's area",
         "dir": [
@@ -969,7 +1013,7 @@
           0.523
         ]
       },
-      "content": "Ecosystem leadership designing high-engagement technical bootcamps, pitch cohorts, and bridges to institutional partners across East Africa's builder scene.",
+      "content": "Ecosystem leadership designing high-engagement technical bootcamps, pitch cohorts, and bridges to institutional partners across East Africa's builder scene. Recognised at the CMX Connect Awards 2026 as Most Active Chapter (12 events, joint-most in the network) and Most Consistent Chapter (events every quarter).",
       "mood": {
         "emotion": "Focus",
         "expression": "focus",
@@ -984,7 +1028,8 @@
         "notes": [
           "no 'wait your turn' rooms",
           "partners show up once it's real",
-          "1,000 builders, half had never met"
+          "1,000 builders, half had never met",
+          "12 events, every quarter \u2014 most active + most consistent"
         ]
       }
     },

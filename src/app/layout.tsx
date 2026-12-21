@@ -11,9 +11,9 @@ const hanken = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "George Karani — Mind Atlas",
+  title: "George Karani — Engineer, Community Builder & Podcaster",
   description:
-    "An immersive 3D portfolio exploring the work, thoughts, and neural landscape of George Karani — Physical AI, embodied intelligence, and autonomous systems.",
+    "Engineer, community builder & podcaster. On a mission to advance embodied AI and custom silicon. Nairobi, Kenya.",
 };
 
 export const viewport: Viewport = {
@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${hanken.variable}`}>
+    <html lang="en" className={`dark ${hanken.variable}`} suppressHydrationWarning>
       <body className="bg-ground text-ink antialiased">{children}</body>
     </html>
   );

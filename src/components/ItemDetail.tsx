@@ -74,7 +74,10 @@ export default function ItemDetail({
         <ProjectRoom item={item} />
 
         {item.metrics ? (
-          <p className="label-quiet mt-6 leading-relaxed text-ink-3">{item.metrics}</p>
+          <div className="mt-6">
+            <p className="label text-accent">Result</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">{item.metrics}</p>
+          </div>
         ) : null}
 
         <p className="mt-5 max-w-[42rem] text-[15px] leading-[1.75] text-ink-2">{item.content}</p>
@@ -94,6 +97,22 @@ export default function ItemDetail({
             >
               Your browser does not support the video tag.
             </video>
+          </div>
+        ) : null}
+
+        {item.media?.type === "image" ? (
+          <div className="mt-7 overflow-hidden rounded-2xl border border-line bg-black/30 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <span className="label-quiet">{item.media.label ?? "Proof of work"}</span>
+              <span className="label-quiet text-ink-muted">Image</span>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="h-auto w-full bg-black/30"
+              loading="lazy"
+              alt={item.media.label ?? item.title}
+              src={item.media.src}
+            />
           </div>
         ) : null}
 
@@ -149,9 +168,19 @@ export default function ItemDetail({
               href={item.luma}
               target="_blank"
               rel="noreferrer noopener"
-              className="label inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-white transition-all duration-300 hover:bg-accent-bright"
+              className="label inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-white transition-colors duration-200 hover:bg-accent-bright"
             >
               Luma <span aria-hidden>↗</span>
+            </a>
+          ) : null}
+          {item.document ? (
+            <a
+              href={item.document}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="label inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-ink-2 transition-colors duration-200 hover:border-line-strong hover:text-ink"
+            >
+              Certificates <span aria-hidden>↗</span>
             </a>
           ) : null}
           {item.repo ? (
@@ -159,7 +188,7 @@ export default function ItemDetail({
               href={item.repo.startsWith("http") ? item.repo : `https://${item.repo}`}
               target="_blank"
               rel="noreferrer noopener"
-              className={`label inline-flex items-center gap-2 rounded-full px-5 py-3 transition-all duration-300 ${
+              className={`label inline-flex items-center gap-2 rounded-lg px-5 py-3 transition-colors duration-200 ${
                 item.luma
                   ? "border border-line text-ink-2 hover:border-line-strong hover:text-ink"
                   : "bg-accent text-white hover:bg-accent-bright"
@@ -173,7 +202,7 @@ export default function ItemDetail({
               href={podcastUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="label inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-ink-2 transition-all duration-300 hover:border-line-strong hover:text-ink"
+              className="label inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-ink-2 transition-colors duration-200 hover:border-line-strong hover:text-ink"
             >
               Watch <span aria-hidden>↗</span>
             </a>

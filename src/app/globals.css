@@ -103,13 +103,15 @@ body::before {
 }
 
 @layer components {
-  /* Label convention: small, uppercase, wide tracking */
+  /* Label convention: small, uppercase, quiet tracking (BOS discipline:
+     labels are seasoning, not decoration — weight 600, tertiary ink by
+     default, accent only when the label names a live state/action). */
   .label {
     font-size: 11px;
     line-height: 1.1;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.14em;
   }
 
   .label-quiet {
@@ -117,7 +119,7 @@ body::before {
     line-height: 1.2;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     color: var(--ink-tertiary);
   }
 
@@ -136,6 +138,12 @@ body::before {
     border-radius: var(--radius-glass);
     backdrop-filter: blur(32px) saturate(180%);
     -webkit-backdrop-filter: blur(32px) saturate(180%);
+  }
+
+  /* One quiet entrance for still pages: rise a few px and settle.
+     Transform/opacity only; reduced-motion zeroes it globally below. */
+  .rise-in {
+    animation: rise-in var(--duration-normal) var(--ease-out-expo) both;
   }
 
   /* Section heading treatment */
@@ -160,6 +168,17 @@ body::before {
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

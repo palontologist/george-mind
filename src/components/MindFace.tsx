@@ -287,6 +287,139 @@ interface PreparedHead {
   targets: MorphTarget[];
 }
 
+/* ------------------------------------------------------------------ */
+/*  Procedural PBR detail                                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * facecap ships a single KTX2 albedo — no normal, roughness or AO maps, so
+ * under any light it shades like flat clay. The scenes this is benchmarked
+ * against ship full normal+ORM texture sets; this is the no-new-assets
+ * version: deterministic value-noise canvases used as roughness + bump maps,
+ * which break up the specular terminator the way real skin does.
+ */
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function noiseCanvas(base: number, blotch: number, grain: number, seed: number, size = 256) {
+  const rand = mulberry32(seed);
+  const small = document.createElement("canvas");
+  small.width = small.height = 32;
+  const sg = small.getContext("2d")!;
+  const img = sg.createImageData(32, 32);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = Math.round(Math.max(0, Math.min(255, base + (rand() * 2 - 1) * blotch)));
+    img.data[i] = v;
+    img.data[i + 1] = v;
+    img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  sg.putImageData(img, 0, 0);
+
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d")!;
+  g.imageSmoothingEnabled = true;
+  g.drawImage(small, 0, 0, size, size);
+
+  // Fine per-pixel grain on top of the smoothed blotches.
+  const px = g.getImageData(0, 0, size, size);
+  for (let i = 0; i < px.data.length; i += 4) {
+    const v = Math.max(0, Math.min(255, px.data[i] + (rand() * 2 - 1) * grain));
+    px.data[i] = v;
+    px.data[i + 1] = v;
+    px.data[i + 2] = v;
+  }
+  g.putImageData(px, 0, 0);
+  return c;
+}
+
+/**
+ * Sobel height→normal conversion (OpenGL convention, as three expects).
+ * The references ship real normal maps; a bump map reads flatter than a
+ * tangent-space normal under a raking key light, so derive one properly.
+ */
+/**
+ * Down/up resample plus a gaussian pass that melts the source grid's cell
+ * boundaries away (a plain down/up at the grid's own resolution just
+ * recreates the cells). `ctx.filter` is widely supported now; where it is
+ * not, the resample alone still softens.
+ */
+function smoothed(c: HTMLCanvasElement, div = 8) {
+  const small = document.createElement("canvas");
+  small.width = small.height = Math.max(8, c.width / div);
+  small.getContext("2d")!.drawImage(c, 0, 0, small.width, small.height);
+  const out = document.createElement("canvas");
+  out.width = c.width;
+  out.height = c.height;
+  const ctx = out.getContext("2d")!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(small, 0, 0, c.width, c.height);
+
+  const blurred = document.createElement("canvas");
+  blurred.width = c.width;
+  blurred.height = c.height;
+  const bctx = blurred.getContext("2d")!;
+  bctx.filter = "blur(3px)";
+  bctx.drawImage(out, 0, 0);
+  return blurred;
+}
+
+function heightToNormalCanvas(height: HTMLCanvasElement, strength = 0.7) {
+  const w = height.width;
+  const h = height.height;
+  // The Sobel step otherwise amplifies the source grid's cell boundaries
+  // into visible contour banding on skin.
+  const src = smoothed(height).getContext("2d")!.getImageData(0, 0, w, h).data;
+  const at = (x: number, y: number) =>
+    src[((((y + h) % h) * w + ((x + w) % w)) * 4)] / 255;
+  const out = document.createElement("canvas");
+  out.width = w;
+  out.height = h;
+  const ctx = out.getContext("2d")!;
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = (at(x + 1, y) - at(x - 1, y)) * strength;
+      const dy = (at(x, y + 1) - at(x, y - 1)) * strength;
+      const inv = 1 / Math.hypot(dx, dy, 1);
+      const i = (y * w + x) * 4;
+      img.data[i] = (-dx * inv * 0.5 + 0.5) * 255;
+      img.data[i + 1] = (dy * inv * 0.5 + 0.5) * 255;
+      img.data[i + 2] = (inv * 0.5 + 0.5) * 255;
+      img.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return out;
+}
+
+let skinDetailCache: { rough: THREE.Texture; normal: THREE.Texture } | null = null;
+function makeSkinDetail() {
+  if (skinDetailCache) return skinDetailCache;
+  const toTex = (canvas: HTMLCanvasElement) => {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 3);
+    tex.anisotropy = 8;
+    return tex;
+  };
+  skinDetailCache = {
+    // Smoothed + low contrast: raw blotches band visibly in the sheen at
+    // grazing angles (seen as forehead striping in the lab captures).
+    rough: toTex(smoothed(noiseCanvas(185, 14, 4, 7))),
+    normal: toTex(heightToNormalCanvas(noiseCanvas(128, 34, 6, 13))),
+  };
+  return skinDetailCache;
+}
+
 function prepareHead(scene: THREE.Group): PreparedHead {
   const cached = scene.userData.__mindHead as PreparedHead | undefined;
   if (cached) return cached;
@@ -311,19 +444,60 @@ function prepareHead(scene: THREE.Group): PreparedHead {
     });
   });
 
-  // The rig's own materials carry a baked skin texture; keep them. facecap's
-  // albedo is a near-white clay render, which reads as a mannequin under a
-  // cold key light, so tint it toward skin unless the author set a colour.
+  // PBR pass. facecap's albedo is a near-white clay render with a Lambert
+  // material, which reads as a mannequin under a cold key light. Keep the
+  // baked map, tint white toward skin unless the author set a colour, and
+  // give the surface physical behaviour: procedural roughness/bump detail,
+  // a sheen wrap so shadow terminators don't fall to dead black, and a hard
+  // clearcoat on the eye meshes so they catch the environment like a cornea.
+  const detail = typeof document !== "undefined" ? makeSkinDetail() : null;
+  const isEyeMesh = (mesh: THREE.Mesh) => {
+    let n: THREE.Object3D | null = mesh;
+    for (let i = 0; i < 3 && n; i++, n = n.parent) {
+      if (/eye/i.test(n.name ?? "")) return true;
+    }
+    return false;
+  };
+
   scene.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
-    const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    for (const mat of list) {
-      if (!mat) continue;
-      const tinted = mat as THREE.Material & { color?: THREE.Color };
-      if (tinted.color && tinted.color.getHex() === 0xffffff) tinted.color.set("#e6c0a6");
-      mat.needsUpdate = true;
-    }
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    const eye = isEyeMesh(mesh);
+
+    const upgrade = (mat: THREE.Material): THREE.Material => {
+      const src = mat as THREE.MeshStandardMaterial;
+      const color = src.color ? src.color.clone() : new THREE.Color("#ffffff");
+      if (color.getHex() === 0xffffff) color.set("#e6c0a6");
+      const phys = new THREE.MeshPhysicalMaterial({
+        map: src.map ?? null,
+        color,
+        metalness: 0,
+        roughness: eye ? 0.08 : 1,
+        roughnessMap: eye ? null : detail?.rough ?? null,
+        normalMap: eye ? null : detail?.normal ?? null,
+        normalScale: eye ? new THREE.Vector2(1, 1) : new THREE.Vector2(0.15, 0.15),
+        sheen: eye ? 0 : 0.2,
+        sheenRoughness: 0.6,
+        sheenColor: new THREE.Color("#d99a72"),
+        clearcoat: eye ? 1 : 0.07,
+        clearcoatRoughness: eye ? 0.06 : 0.7,
+        envMapIntensity: eye ? 1.25 : 0.5,
+        emissive:
+          "emissive" in src && src.emissive ? src.emissive.clone() : new THREE.Color(0x000000),
+        emissiveMap: src.emissiveMap ?? null,
+        transparent: src.transparent,
+        opacity: src.opacity,
+        side: src.side,
+      });
+      phys.name = `${src.name || "glb"}-pbr`;
+      return phys;
+    };
+
+    mesh.material = Array.isArray(mesh.material)
+      ? mesh.material.map((m) => upgrade(m as THREE.Material))
+      : upgrade(mesh.material as THREE.Material);
   });
 
   head.updateWorldMatrix(true, false);
