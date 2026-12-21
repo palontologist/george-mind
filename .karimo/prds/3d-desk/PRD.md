@@ -32,6 +32,24 @@ pass, while keeping a fast 2D fallback for mobile.
 - **Reference:** sen-3d-resume techniques (baked-camera feel, autofocus DOF,
   eye-follow, composer recipe) adapted; our differentiator = emotions (facecap
   morphs) + brain activity (brain-points), which sen lacks. See reference-sen.md.
+- **Desktop screen expansion (from juliaalvarenga.com's "Open desktop"):** opening
+  a project expands the laptop screen into a full-viewport desktop workspace
+  (menu bar, project files, focused project window, dock) — the screen fills up
+  like a screen of the desktop. See reference-chimera-sagar-julia.md §3.
+- **Mind telemetry (from chimera.audio):** instrument-grade analytics of real
+  mind state — signal waveform, focus caliper, thought→build→proof flow,
+  reading progress — rendered in ember/ink hairlines with Geist Mono labels and
+  honest empty states; no fake data. See reference-chimera-sagar-julia.md §1.
+- **Lighting switch (from codeofsagar.in's sky dial):** three desk lighting
+  presets — Studio (day), Dusk (default), Night — blending ambient/key/fill
+  lights, IBL warmth and lamp/screen glow; accessible sky-dial + diegetic lamp
+  toggle; persisted. See reference-chimera-sagar-julia.md §2.
+- **"Me" personalization (from the architect + juliaalvarenga.com):** the
+  facecap head (`me.glb` via MindFace) is "me" at the desk in the over-shoulder
+  framing, with cursor gaze, mood expressions, a restrained brain-points
+  constellation, and a few diegetic hover labels. Restraint rule: one presence,
+  one constellation, one telemetry strip — never a cluttered screen; interactive
+  at every stage (rest, hover, select, reading, exit).
 
 ## Requirements
 - R1: `/` renders the 3D desk hero on capable desktops; flat profile below.
@@ -49,12 +67,28 @@ pass, while keeping a fast 2D fallback for mobile.
 - R8: Branding blend applied — Cormorant Upright display + Geist Sans body + Geist
   Mono diegetic + dot-matrix motif; ember stays the single chrome accent;
   Linear-style spring motion identity.
+- R9: Opening a project expands the laptop screen into a full-viewport desktop
+  workspace (menu bar, project files, project window, dock); Esc/close returns
+  to the 3D desk. Keyboard accessible; reduced-motion = instant.
+- R10: Mind telemetry — live instrument panel drawn from real state (signal,
+  focus/emotion caliper, flow stage, reading progress, counts) on the laptop
+  screen and in the desktop workspace; honest empty state; no fabricated data.
+- R11: Desk lighting switch — Studio/Dusk/Night presets smoothly blend ambient/
+  key/fill lights, IBL warmth and lamp/screen glow; persisted; accessible
+  sky-dial + diegetic lamp toggle; reduced-motion instant.
+- R12: "Me" personalization — avatar at the desk with cursor gaze, mood
+  expressions, restrained brain-points constellation and minimal diegetic hover
+  labels; interactive at all stages; nothing else crowding the hero.
 
 ## Success criteria
 - [ ] `/` shows the desk hero (desktop) and flat profile section; mobile shows 2D fallback.
 - [ ] Clicking a project row flies the camera over-the-shoulder into an enlarged, readable screen.
+- [ ] Opening a project expands the laptop screen into a full desktop workspace (menu bar, files, window, dock); Esc/close returns to the desk.
 - [ ] Awards shelf renders both CMX certificates; clicking opens the full image.
 - [ ] Realism pass visible (soft shadows, PBR, ACES, screen glow) at ≥50fps desktop.
+- [ ] Mind telemetry panel renders from real state (no fake numbers); honest empty state.
+- [ ] Lighting switch cycles Studio/Dusk/Night with smooth blend; persists; accessible.
+- [ ] "Me" avatar present at the desk with gaze + emotion + constellation; restrained, interactive at all stages.
 - [ ] `prefers-reduced-motion` → static camera, no autoplay; keyboard can browse rows.
 - [ ] `npx tsc --noEmit`, `npm run build`, `npm run lint` all clean.
 - [ ] Three.js multiple-instances warning resolved (dedupe).
@@ -67,6 +101,10 @@ pass, while keeping a fast 2D fallback for mobile.
 
 ## Design / references
 - anushhkathakur.com (room), gd3.kr (chrome/IBL), Split82 No Flat Ground.
+- sen-3d-resume (camera/DOF composer) — reference-sen.md.
+- chimera.audio (instrument analytics), codeofsagar.in (lighting sky dial),
+  juliaalvarenga.com (personal daily world, hotspots, open-desktop workspace) —
+  reference-chimera-sagar-julia.md.
 - os-portfolio-ui skill (warm tokens, one accent, restraint, anti-slop).
 - Assets: public/certificates/*.png, public/models/facecap.glb, brain-points.json.
 
@@ -87,6 +125,6 @@ pass, while keeping a fast 2D fallback for mobile.
 - Realism ≠ slop: no gratuitous glow/gradient; warm charcoal + one ember accent.
 
 ## Execution summary
-- Tasks: 10 · Waves: 5 · Complexity sum: 52 · High-risk (7+): 2 (2a, 3a)
+- Tasks: 13 · Waves: 6 (incl. inspect/merge) · Complexity sum: 70 · High-risk (7+): 3 (2a, 3a, 3b)
 - Integration cadence: worktree (feature branch `feature/3d-desk`, one final PR)
 - Review: manual + build/typecheck/lint gates · Gate: conditional at wave 3
