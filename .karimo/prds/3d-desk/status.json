@@ -24,7 +24,7 @@
       "tasks": [
         "2a"
       ],
-      "status": "pending"
+      "status": "done"
     },
     {
       "wave": 3,
@@ -105,7 +105,7 @@
       "title": "Refactor DeskStage into modules + awards shelf",
       "complexity": 8,
       "model": "default",
-      "status": "pending",
+      "status": "done",
       "branch": "worktree/3d-desk-2a",
       "loops": 0,
       "fingerprints": [],
