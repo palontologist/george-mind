@@ -24,6 +24,12 @@ const config: Config = {
         line: "var(--line)",
         "line-strong": "var(--line-strong)",
       },
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        serif: ["var(--font-serif)"],
+        mono: ["var(--font-mono)"],
+        hand: ["var(--font-hand)"],
+      },
       borderRadius: {
         glass: "var(--radius-glass)",
       },
