@@ -47,29 +47,31 @@
         {
           "title": "Muscle Memory (UniBot-V1)",
           "subtitle": "Looped-Transformer Instinct Layer",
-          "metrics": "17/32 Tasks Solved \u2022 Zero-Slip Contact Verification",
+          "metrics": "17/32 Tasks Solved \u2022 Live T06 ColorArrangement: 100/100 best \u2022 Closed-Loop Colour Servo \u2022 32-Task Supervisor Audit",
           "repo": "https://github.com/palontologist/unibot-muscle-memory",
           "media": {
             "type": "video",
             "src": "/media/organize_bookshelf.mp4",
             "label": "Proof: Unitree organizing bookshelf"
           },
-          "content": "Multi-task behavioral cloning policy utilizing a recurrent looped-transformer architecture for sub-10ms reactive manipulation and contact-verified grasping.",
+          "content": "Multi-task behavioral cloning policy utilizing a recurrent looped-transformer architecture for sub-10ms reactive manipulation and contact-verified grasping. 2026-12-22 live T06 ColorArrangement slot: added a closed-loop HSV colour servo (red\u2192rightmost, green\u2192middle, yellow\u2192leftmost) with velocity-coasting occlusion tracking, workspace-calibrated slots and visual-gated release/stage scoring, then audited and recalibrated the grasp supervisor across all 32 tasks.",
           "mood": {
             "emotion": "Stubborn Pride",
             "expression": "focus",
             "expressionLabel": "Tight smile held back by concentration",
             "aura": "Ember \u2022 132 BPM",
-            "thought": "32 tasks. 17 solved. I still think about the other 15 every time I open the eval script.",
+            "thought": "The camera was never blind. The grasp detector was waiting for a command the robot never sends \u2014 and yellow still won't sit on the left.",
             "thoughts": [
-              "32 tasks. 17 solved. I still think about the other 15 every time I open the eval script.",
-              "Zero-slip contact verification was the only metric that actually meant anything.",
-              "Telling a robot to 'be careful' is not an instruction. Hertz is."
+              "The camera was never blind. The grasp detector was waiting for a command the robot never sends \u2014 and yellow still won't sit on the left.",
+              "32 tasks. 17 solved. Today the robot finally held the right block and stopped in the middle \u2014 twice.",
+              "A score you can fake with a cycle counter isn't a score. Visual evidence or it didn't happen."
             ],
             "notes": [
-              "still stuck on contact verification",
               "the 15 unsolved tasks won't leave me alone",
-              "sub-10ms or it isn't reactive"
+              "sub-10ms or it isn't reactive",
+              "workspace-calibrated slots",
+              "coast through occlusion",
+              "visual evidence or it didn't happen"
             ]
           },
           "region": {
@@ -79,7 +81,24 @@
               0.114,
               0.669
             ]
-          }
+          },
+          "updates": [
+            {
+              "date": "2026-12-22",
+              "title": "ColorArrangement live test (T06): 100/100 best, 60/100 last",
+              "detail": "Root-caused the frozen loop to an inert grasp supervisor: close_cmd_max=0.5 while the policy commands 1.15\u20134.75, so no close was ever detected and phases advanced on blind timers. Added a closed-loop colour servo: HSV red/green/yellow tracking, velocity-coasting through gripper occlusion, workspace-calibrated 25/50/75% slots, release gating, regrasp and drift guard. Visual-gated scoring replaced a heuristic that reported 100/100 while blocks were misplaced. Best post-fix episode hit 100/100; the last full episode scored 60/100 (red rightmost \u2713, green middle \u2713, yellow leftmost still settling)."
+            },
+            {
+              "date": "2026-12-22",
+              "title": "32-task supervisor audit + calibration fix",
+              "detail": "Replayed every saved flight through the supervisor: 10 tasks never saw a close command at all, 3 rejected every hold and 6 had held-width scale mismatches. Fixed gap_on enforcement, stall ceiling (2.0\u21924.8), approach/recovery open-command scale (0.56\u2192task open_cmd) and per-task close thresholds + verified_frames; recalibrated all 32 tasks with a rollback backup and audit report (docs/supervisor-audit-20261222.md)."
+            },
+            {
+              "date": "2026-12-22",
+              "title": "Evidence archived for retraining",
+              "detail": "Saved every 128\u00d7128 camera frame the model saw, per-step flight JSONL (phase, sign, gripper command/measurement, confidence, actions, state), timestamped filmstrips and 8 fps episode video for offline replay and retraining."
+            }
+          ]
         },
         {
           "title": "Fast & Curious",
@@ -375,17 +394,17 @@
         {
           "title": "Presentation Coach",
           "subtitle": "Live voice coach for talks, pitches & salons",
-          "metrics": "Live voice agent • 2-hour prep routine • Event scripts",
-          "content": "A private voice-coaching app built for the way I actually present: a two-hour prep routine (breath, resonance, clarity, projection), opening and closing scripts for salons and pitches, and a live mic mode that listens in real time and talks back — pace, pauses, filler words. Built for the rooms I host: the salons, the CMX nights, the podcast. The nerves get rehearsed before the audience does.",
+          "metrics": "Live voice agent \u2022 2-hour prep routine \u2022 Event scripts",
+          "content": "A private voice-coaching app built for the way I actually present: a two-hour prep routine (breath, resonance, clarity, projection), opening and closing scripts for salons and pitches, and a live mic mode that listens in real time and talks back \u2014 pace, pauses, filler words. Built for the rooms I host: the salons, the CMX nights, the podcast. The nerves get rehearsed before the audience does.",
           "mood": {
             "emotion": "Quietly Prepared",
             "expression": "focus",
             "expressionLabel": "Focused, forward-leaning, eyes set",
-            "aura": "Amber • 128 BPM",
+            "aura": "Amber \u2022 128 BPM",
             "thought": "Rehearse the breath before the room, and the room takes care of itself.",
             "thoughts": [
               "Speak on the exhale, not on empty lungs.",
-              "If nerves spike mid-talk: pause, breathe, continue — recovery is what people remember.",
+              "If nerves spike mid-talk: pause, breathe, continue \u2014 recovery is what people remember.",
               "The first line should be one breath long."
             ],
             "notes": [

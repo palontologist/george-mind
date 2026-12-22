@@ -29,11 +29,19 @@ export interface Region {
   dir: [number, number, number];
 }
 
+export interface ProjectUpdate {
+  date: string;
+  title: string;
+  detail: string;
+}
+
 export interface ProjectNode {
   title: string;
   subtitle: string;
   metrics?: string;
   repo?: string;
+  /** Latest progress log entries, newest first. */
+  updates?: ProjectUpdate[];
   /** Optional proof document (e.g. award certificates PDF) shown in detail. */
   document?: string;
   /** Optional proof/demo media shown in project detail. */

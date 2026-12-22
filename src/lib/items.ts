@@ -20,6 +20,8 @@ export interface MindItem {
   subtitle: string;
   metrics?: string;
   repo?: string;
+  /** Latest progress log entries, newest first. */
+  updates?: { date: string; title: string; detail: string }[];
   /** Optional proof document (e.g. award certificates PDF). */
   document?: string;
   /** Luma page for an event. Events only — projects get a repo. */
@@ -104,6 +106,7 @@ function toItem(
     subtitle: node.subtitle ?? "",
     metrics: node.metrics,
     repo: node.repo,
+    updates: node.updates,
     document: node.document,
     media: node.media,
     content: node.content,

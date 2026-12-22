@@ -82,6 +82,25 @@ export default function ItemDetail({
 
         <p className="mt-5 max-w-[42rem] text-[15px] leading-[1.75] text-ink-2">{item.content}</p>
 
+        {item.updates?.length ? (
+          <div className="mt-8">
+            <p className="label text-accent">Latest progress</p>
+            <ol className="mt-3 space-y-4 border-l border-line pl-4">
+              {item.updates.map((u) => (
+                <li key={`${u.date}-${u.title}`} className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="label-quiet tabular-nums text-ink-muted">{u.date}</span>
+                    <span className="text-sm font-medium leading-snug text-ink">{u.title}</span>
+                  </div>
+                  <p className="mt-1 max-w-[40rem] text-[13.5px] leading-[1.7] text-ink-2">
+                    {u.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+
         {item.media?.type === "video" ? (
           <div className="mt-7 overflow-hidden rounded-2xl border border-line bg-black/30 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
